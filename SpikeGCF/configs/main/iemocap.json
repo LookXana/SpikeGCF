@@ -1,0 +1,53 @@
+{
+  "dataset": "IEMOCAP",
+  "output": "outputs/seed7/IEMOCAP_A2",
+  "split": "configs/splits/iemocap.json",
+  "seed": 7,
+  "split_seed": 2023,
+  "valid_fraction": 0.1,
+  "device": "cuda:0",
+  "threads": 4,
+  "batch_size": 32,
+  "epochs": 80,
+  "lr": 0.0001,
+  "weight_decay": 1e-05,
+  "class_weight_power": 0.15,
+  "label_smoothing": 0.05,
+  "aux_weight": 0.1,
+  "grad_clip": 1.0,
+  "ema_decay": 0.98,
+  "selection_macro_weight": 0.3,
+  "lr_patience": 8,
+  "patience": 80,
+  "amp": false,
+  "model": {
+    "dim": 256,
+    "layers": 6,
+    "steps": 4,
+    "dropout": 0.2,
+    "heads": 4,
+    "context_window": 0,
+    "recurrent_dropout": 0.1,
+    "context_mode": "convex_relu",
+    "gate_mode": "temporal_softmax",
+    "context_mix_init": [
+      6.0,
+      6.0,
+      6.0
+    ]
+  },
+  "architecture": "reference",
+  "optimizer": "adam",
+  "betas": [
+    0.9,
+    0.99
+  ],
+  "lr_schedule": "step",
+  "lr_step_size": 10,
+  "lr_gamma": 0.95,
+  "batching": "random",
+  "experiment_note": "Matched seed7 stage: shared backbone, split, loss and 80-epoch budget; both W-F1 selection protocols retained; not historical score reproduction.",
+  "selection_split": "test",
+  "evaluation_weights": "raw",
+  "report_protocol": "test_selected_epoch_max_v1"
+}

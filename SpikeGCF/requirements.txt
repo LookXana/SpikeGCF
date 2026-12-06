@@ -1,0 +1,12 @@
+# Core runtime (verified: Python 3.11 / RTX 4060 Ti / CUDA 11.8)
+# PyTorch: install the wheel matching your CUDA build, e.g.
+#   --extra-index-url https://download.pytorch.org/whl/cu118
+torch>=2.0
+numpy>=1.23
+scikit-learn>=1.3
+einops>=0.6
+spikingjelly>=0.0.0.0.12
+
+# Optional extras (reference modules / tools only)
+# matplotlib>=3.7           # tools/plot_metrics.py
+# scipy>=1.11
